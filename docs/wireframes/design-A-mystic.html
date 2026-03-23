@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design A — Mystic · 神秘高端</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0D0D1A;
+    --bg2:       #13132B;
+    --purple:    #7B5EA7;
+    --gold:      #C9A84C;
+    --text:      #F0EAF8;
+    --text2:     #A899C0;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ── LABEL ── */
+  .design-label {
+    position: fixed; top: 16px; right: 16px; z-index: 999;
+    background: var(--gold);
+    color: #0D0D1A;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .05em;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 72px;
+    border-bottom: 1px solid rgba(201,168,76,.15);
+    backdrop-filter: blur(12px);
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,13,26,.85);
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400; letter-spacing: .08em;
+    color: var(--gold);
+  }
+  .nav-links { display: flex; gap: 36px; }
+  .nav-links a {
+    color: var(--text2); text-decoration: none;
+    font-size: 14px; letter-spacing: .04em;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links .fortune { color: var(--gold); }
+  .nav-icons { display: flex; gap: 20px; align-items: center; }
+  .nav-icons span { color: var(--text2); cursor: pointer; font-size: 18px; }
+  .cart-badge {
+    background: var(--purple);
+    color: white;
+    border-radius: 999px;
+    font-size: 10px;
+    padding: 1px 6px;
+    margin-left: -8px;
+    vertical-align: super;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 80px 24px;
+    background: linear-gradient(135deg, #0D0D1A 0%, #1a0d30 100%);
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 700px; }
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 7vw, 80px);
+    font-weight: 300; line-height: 1.1;
+    margin-bottom: 24px;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    color: var(--text2); font-size: 17px; font-weight: 300;
+    max-width: 480px; margin: 0 auto 40px; line-height: 1.7;
+  }
+  .hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--purple);
+    color: white;
+    border: none; border-radius: 999px;
+    padding: 14px 32px; font-size: 14px; font-weight: 500;
+    cursor: pointer; letter-spacing: .04em;
+    transition: background .2s;
+  }
+  .btn-primary:hover {
+    background: #9B7EC7;
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--gold); border: 1px solid var(--gold);
+    border-radius: 999px;
+    padding: 14px 32px; font-size: 14px;
+    cursor: pointer; letter-spacing: .04em;
+    transition: background .2s;
+  }
+  .btn-outline:hover { background: rgba(201,168,76,.1); }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 120px 48px; }
+  .section-label {
+    font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 300; margin-bottom: 56px;
+  }
+
+  /* ── FEATURE TRIO ── */
+  .feature-trio {
+    background: var(--bg2);
+  }
+  .trio-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 40px;
+  }
+  .trio-card {
+    padding: 40px 32px; text-align: center;
+    transition: transform .25s;
+    cursor: pointer;
+  }
+  .trio-card:hover { transform: translateY(-4px); }
+  .trio-icon { font-size: 32px; margin-bottom: 24px; }
+  .trio-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400; margin-bottom: 16px;
+  }
+  .trio-card p { color: var(--text2); font-size: 14px; line-height: 1.7; }
+
+  /* ── PRODUCTS ── */
+  .products-section { background: var(--bg); }
+  .products-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 56px;
+  }
+  .view-all {
+    color: var(--gold); font-size: 13px; text-decoration: none;
+    letter-spacing: .04em;
+  }
+  .product-grid {
+    display: grid; grid-template-columns: repeat(4,1fr); gap: 24px;
+  }
+  .product-card {
+    background: transparent;
+    border: 1px solid rgba(123,94,167,.2);
+    border-radius: 8px; overflow: hidden;
+    transition: border-color .25s;
+    cursor: pointer;
+  }
+  .product-card:hover {
+    border-color: var(--purple);
+  }
+  .product-img {
+    height: 220px;
+    background: var(--bg2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px;
+    position: relative;
+    border-bottom: 1px solid rgba(123,94,167,.2);
+  }
+  .product-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--gold); color: #0D0D1A;
+    font-size: 10px; font-weight: 500;
+    padding: 3px 10px; border-radius: 999px;
+    letter-spacing: .06em;
+  }
+  .product-info { padding: 20px; }
+  .product-name { font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+  .product-tags { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tag {
+    font-size: 10px; padding: 3px 8px; border-radius: 4px;
+    background: transparent; color: var(--text2);
+    border: 1px solid rgba(168,153,192,.3);
+    letter-spacing: .04em;
+  }
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold); font-size: 16px;
+  }
+
+  /* ── FORTUNE BANNER ── */
+  .fortune-banner {
+    background: var(--bg2);
+    border-top: 1px solid rgba(201,168,76,.15);
+    border-bottom: 1px solid rgba(201,168,76,.15);
+    text-align: center;
+    padding: 80px 48px;
+  }
+  .fortune-symbol { font-size: 48px; margin-bottom: 20px; display: block; }
+  .fortune-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 44px); font-weight: 300;
+    margin-bottom: 16px;
+  }
+  .fortune-sub { color: var(--text2); margin-bottom: 32px; font-size: 15px; }
+  .fortune-input-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .fortune-input {
+    background: transparent; border: 1px solid rgba(201,168,76,.2);
+    color: var(--text); border-radius: 4px;
+    padding: 12px 16px; font-size: 14px;
+    outline: none; width: 180px; text-align: center;
+  }
+  .fortune-input:focus { border-color: var(--gold); }
+
+  /* ── BEAD GRID ── */
+  .beads-section { background: var(--bg2); }
+  .bead-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 24px; }
+  .bead-card {
+    background: transparent;
+    border: 1px solid rgba(123,94,167,.2);
+    border-radius: 8px;
+    padding: 20px 12px; text-align: center;
+    transition: border-color .2s;
+    cursor: pointer;
+  }
+  .bead-card:hover { border-color: var(--purple); }
+  .bead-sphere {
+    width: 64px; height: 64px; border-radius: 50%;
+    margin: 0 auto 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    position: relative;
+    box-shadow:
+      inset -4px -4px 8px rgba(0,0,0,0.3),
+      inset 2px 2px 6px rgba(255,255,255,0.4),
+      0 4px 12px rgba(0,0,0,0.2);
+  }
+  .bead-sphere::after {
+    content: '';
+    position: absolute;
+    top: 12%; left: 20%;
+    width: 28%; height: 20%;
+    background: radial-gradient(ellipse, rgba(255,255,255,0.7) 0%, transparent 100%);
+    border-radius: 50%;
+    transform: rotate(-30deg);
+  }
+  .bead-name { font-size: 12px; color: var(--text2); }
+  .bead-price { font-family: 'Cormorant Garamond', serif; font-size: 13px; color: var(--gold); margin-top: 4px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid rgba(201,168,76,.15);
+    padding: 80px 48px 40px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; color: var(--gold); margin-bottom: 16px;
+  }
+  .footer-tagline { color: var(--text2); font-size: 13px; line-height: 1.7; }
+  .footer-col h4 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--text2); margin-bottom: 16px; }
+  .footer-col a { display: block; color: var(--text2); text-decoration: none; font-size: 13px; margin-bottom: 10px; }
+  .footer-col a:hover { color: var(--text); }
+  .footer-bottom {
+    border-top: 1px solid rgba(201,168,76,.15); padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy { color: var(--text2); font-size: 12px; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; }
+    section { padding: 80px 24px; }
+    .trio-grid { grid-template-columns: 1fr; }
+    .product-grid { grid-template-columns: repeat(2,1fr); }
+    .bead-grid { grid-template-columns: repeat(3,1fr); }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="design-label">方案 A · Mystic</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">✦ LUMINA</div>
+  <div class="nav-links">
+    <a href="#">Bracelets</a>
+    <a href="#">Beads</a>
+    <a href="#">Customize</a>
+    <a href="#" class="fortune">✦ Fortune</a>
+  </div>
+  <div class="nav-icons">
+    <span>🔍</span>
+    <span>♡</span>
+    <span>🛒<sup class="cart-badge">2</sup></span>
+    <span>◯</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ Crystal Energy Bracelets</p>
+    <h1 class="hero-title">Wear Your <em>Destiny</em></h1>
+    <p class="hero-sub">Handcrafted crystal bracelets guided by your stars. Custom-built, celestially matched.</p>
+    <div class="hero-cta">
+      <button class="btn-primary">Shop Bracelets</button>
+      <button class="btn-outline">✦ Get Fortune Reading</button>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE TRIO -->
+<section class="feature-trio">
+  <div class="trio-grid">
+    <div class="trio-card">
+      <div class="trio-icon">📿</div>
+      <h3>Shop Bracelets</h3>
+      <p>Curated crystal bracelets, each charged with intention and purpose.</p>
+    </div>
+    <div class="trio-card">
+      <div class="trio-icon">💎</div>
+      <h3>Customize Yours</h3>
+      <p>Design your own bracelet bead-by-bead on our interactive jewellery tray.</p>
+    </div>
+    <div class="trio-card">
+      <div class="trio-icon">✦</div>
+      <h3>Fortune Reading</h3>
+      <p>Enter your birthday. Let the stars guide you to your perfect crystals.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BESTSELLERS -->
+<section class="products-section">
+  <div class="products-header">
+    <div>
+      <p class="section-label">✦ Bestsellers</p>
+      <h2 class="section-title" style="margin-bottom:0;">Most Beloved</h2>
+    </div>
+    <a href="#" class="view-all">View All →</a>
+  </div>
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-img">🟣<span class="product-badge">BESTSELLER</span></div>
+      <div class="product-info">
+        <div class="product-name">Amethyst Dream</div>
+        <div class="product-tags"><span class="tag">Intuition</span><span class="tag">Calm</span></div>
+        <div class="product-price">$38.00</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🌹<span class="product-badge">NEW</span></div>
+      <div class="product-info">
+        <div class="product-name">Rose Quartz Love</div>
+        <div class="product-tags"><span class="tag">Love</span><span class="tag">Harmony</span></div>
+        <div class="product-price">$42.00</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🟤</div>
+      <div class="product-info">
+        <div class="product-name">Sandalwood Zen</div>
+        <div class="product-tags"><span class="tag">Grounding</span><span class="tag">Peace</span></div>
+        <div class="product-price">$28.00</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🔵</div>
+      <div class="product-info">
+        <div class="product-name">Lapis Lazuli Sky</div>
+        <div class="product-tags"><span class="tag">Wisdom</span><span class="tag">Truth</span></div>
+        <div class="product-price">$52.00</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORTUNE BANNER -->
+<section class="fortune-banner">
+  <span class="fortune-symbol">✦</span>
+  <h2 class="fortune-title">What Do the Stars Say?</h2>
+  <p class="fortune-sub">Enter your birthday and receive a personalised crystal reading</p>
+  <div class="fortune-input-row">
+    <input class="fortune-input" type="text" placeholder="MM / DD / YYYY">
+    <button class="btn-primary">Reveal My Fortune</button>
+  </div>
+</section>
+
+<!-- BEADS -->
+<section class="beads-section">
+  <p class="section-label">✦ Individual Beads</p>
+  <h2 class="section-title">Build Your Collection</h2>
+  <div class="bead-grid">
+    <div class="bead-card"><div class="bead-sphere" style="background:radial-gradient(circle at 35% 30%, #E8C4F0 0%, #9B59B6 45%, #5B2C6F 100%);"></div><div class="bead-name">Amethyst</div><div class="bead-price">$2.50</div></div>
+    <div class="bead-card"><div class="bead-sphere" style="background:radial-gradient(circle at 35% 30%, #FFCDD8 0%, #E8899A 45%, #C0606E 100%);"></div><div class="bead-name">Rose Quartz</div><div class="bead-price">$2.80</div></div>
+    <div class="bead-card"><div class="bead-sphere" style="background:radial-gradient(circle at 35% 30%, #A8E6A0 0%, #4CAF75 45%, #1E6B40 100%);"></div><div class="bead-name">Jade</div><div class="bead-price">$3.20</div></div>
+    <div class="bead-card"><div class="bead-sphere" style="background:radial-gradient(circle at 35% 30%, #F5D080 0%, #D4900A 45%, #7B5000 100%);"></div><div class="bead-name">Tiger's Eye</div><div class="bead-price">$2.20</div></div>
+    <div class="bead-card"><div class="bead-sphere" style="background:radial-gradient(circle at 35% 30%, #90C4E8 0%, #2873B8 45%, #0D3B6E 100%);"></div><div class="bead-name">Lapis Lazuli</div><div class="bead-price">$4.00</div></div>
+    <div class="bead-card"><div class="bead-sphere" style="background:radial-gradient(circle at 35% 30%, #F0D4A8 0%, #C49050 45%, #7A4A20 100%);"></div><div class="bead-name">Sandalwood</div><div class="bead-price">$1.50</div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">✦ LUMINA</div>
+      <p class="footer-tagline">Handcrafted crystal bracelets guided by celestial energy. Each piece made with intention.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#">Bracelets</a><a href="#">Beads</a><a href="#">New Arrivals</a>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="#">Customize</a><a href="#">✦ Fortune</a><a href="#">About Us</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">FAQ</a><a href="#">Shipping</a><a href="#">Returns</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 LUMINA. All rights reserved.</span>
+    <span class="footer-copy">Privacy · Terms</span>
+  </div>
+</footer>
+
+</body>
+</html>

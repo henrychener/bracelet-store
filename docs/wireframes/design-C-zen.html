@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design C — Zen · 禅意东方</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #F5F0E8;
+    --bg2:       #EDE6D8;
+    --bg3:       #E4DCC8;
+    --surface:   #FFFFFF;
+    --brown:     #7A3B1E;
+    --red:       #C23B2E;
+    --text:      #1A1208;
+    --text2:     #5C4A30;
+    --text3:     #9E8A6E;
+    --border:    #D4C8B0;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .design-label {
+    position: fixed; top: 16px; right: 16px; z-index: 999;
+    background: var(--brown); color: var(--bg);
+    padding: 6px 14px; border-radius: 999px;
+    font-size: 12px; font-weight: 500; letter-spacing: .05em;
+  }
+
+  /* NAVBAR */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 72px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(245,240,232,.98);
+    backdrop-filter: blur(8px);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 400; letter-spacing: .1em;
+    color: var(--text);
+  }
+  .nav-links { display: flex; gap: 40px; }
+  .nav-links a {
+    color: var(--text2); text-decoration: none;
+    font-size: 13px; letter-spacing: .06em;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links .fortune { color: var(--red); }
+  .nav-icons { display: flex; gap: 20px; align-items: center; color: var(--text2); font-size: 18px; cursor: pointer; }
+  .cart-badge {
+    background: var(--red); color: white;
+    border-radius: 999px; font-size: 10px; padding: 1px 6px;
+    margin-left: -8px; vertical-align: super;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 55% 45%;
+    position: relative; overflow: hidden;
+    background: var(--bg);
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 100px 64px 100px 48px;
+    border-right: 1px solid var(--border);
+    position: relative;
+    z-index: 1;
+  }
+  .hero-num {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px; color: var(--text3);
+    letter-spacing: .15em; margin-bottom: 48px;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 4.5vw, 64px);
+    font-weight: 300; line-height: 1.15;
+    margin-bottom: 24px; position: relative; z-index: 1;
+  }
+  .hero-title em { font-style: italic; color: var(--brown); }
+  .hero-sub {
+    color: var(--text2); font-size: 15px; font-weight: 300;
+    max-width: 380px; margin-bottom: 48px; line-height: 1.8;
+    position: relative; z-index: 1;
+  }
+  .hero-cta { display: flex; gap: 16px; position: relative; z-index: 1; }
+  .btn-primary {
+    background: var(--brown); color: var(--bg);
+    border: none; border-radius: 4px;
+    padding: 14px 32px; font-size: 13px; font-weight: 500;
+    cursor: pointer; letter-spacing: .06em;
+    transition: background .2s;
+  }
+  .btn-primary:hover { background: #5C2B14; }
+  .btn-outline {
+    background: transparent; color: var(--brown);
+    border: 1px solid var(--brown); border-radius: 4px;
+    padding: 14px 32px; font-size: 13px; letter-spacing: .06em;
+    cursor: pointer; transition: background .2s;
+  }
+  .btn-outline:hover { background: rgba(122,59,30,.06); }
+
+  .hero-right {
+    display: flex; flex-direction: column;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-img-top {
+    flex: 1;
+    background: var(--bg2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 100px;
+    border-bottom: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .hero-img-btm {
+    height: 160px; background: var(--bg3);
+    display: flex; align-items: center; justify-content: center;
+    gap: 32px; font-size: 14px; color: var(--text3);
+    letter-spacing: .06em;
+  }
+  .hero-stat strong { display: block; font-family: 'Cormorant Garamond',serif; font-size: 32px; color: var(--text); font-weight: 400; }
+
+  /* SECTION */
+  section { padding: 120px 48px; }
+  .section-num {
+    font-family: 'Inter', sans-serif; font-size: 11px;
+    color: var(--text3); letter-spacing: .15em; margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 3.5vw, 44px); font-weight: 300;
+    margin-bottom: 56px;
+  }
+  .section-title em { font-style: italic; color: var(--brown); }
+
+  /* TRIO */
+  .trio-section { background: var(--bg2); }
+  .trio-grid { display: grid; grid-template-columns: repeat(3,1fr); border: 1px solid var(--border); }
+  .trio-card {
+    padding: 48px 40px;
+    border-right: 1px solid var(--border);
+    transition: background .2s; cursor: pointer;
+  }
+  .trio-card:last-child { border-right: none; }
+  .trio-card:hover { background: var(--bg3); }
+  .trio-num {
+    font-family: 'Inter', sans-serif; font-size: 11px;
+    color: var(--text3); letter-spacing: .1em; margin-bottom: 20px;
+  }
+  .trio-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 400; margin-bottom: 12px;
+  }
+  .trio-card p { color: var(--text2); font-size: 14px; line-height: 1.8; }
+
+  /* PRODUCTS */
+  .products-section { background: var(--bg); }
+  .products-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; }
+  .view-all { color: var(--brown); font-size: 13px; text-decoration: none; letter-spacing: .04em; }
+  .product-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; }
+  .product-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color .2s; cursor: pointer;
+  }
+  .product-card:hover { border-color: var(--brown); }
+  .product-img {
+    height: 220px;
+    background: var(--bg2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px; position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+  .product-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--red); color: white;
+    font-size: 10px; padding: 3px 10px; letter-spacing: .06em;
+  }
+  .product-info { padding: 20px; }
+  .product-name { font-size: 15px; font-weight: 500; margin-bottom: 8px; font-family: 'Cormorant Garamond',serif; }
+  .product-tags { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tag {
+    font-size: 10px; padding: 3px 8px;
+    border: 1px solid var(--border); color: var(--text3);
+    letter-spacing: .04em; border-radius: 2px;
+  }
+  .product-price { font-family: 'Cormorant Garamond', serif; color: var(--text); font-size: 16px; }
+
+  /* FORTUNE */
+  .fortune-banner {
+    background: var(--bg2);
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    padding: 80px 48px;
+  }
+  .fortune-left h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px,3.5vw,44px); font-weight: 300;
+    margin-bottom: 16px; line-height: 1.25;
+  }
+  .fortune-left p { color: var(--text2); line-height: 1.8; margin-bottom: 28px; font-size: 14px; }
+  .fortune-right {
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 40px; border-radius: 8px;
+  }
+  .fortune-kanji-row {
+    display: flex; gap: 12px; justify-content: center; margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .kanji-chip {
+    font-family: 'Inter', sans-serif;
+    font-size: 20px; width: 48px; height: 48px;
+    border: 1px solid var(--border); background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: background .2s, border-color .2s;
+    color: var(--text2); border-radius: 4px;
+  }
+  .kanji-chip:hover { background: var(--bg3); border-color: var(--brown); color: var(--brown); }
+  .fortune-input {
+    width: 100%; padding: 12px 16px;
+    border: 1px solid var(--border); border-radius: 4px;
+    background: var(--bg); color: var(--text);
+    font-size: 14px; outline: none; margin-bottom: 12px;
+    letter-spacing: .02em;
+  }
+  .fortune-input:focus { border-color: var(--brown); }
+  .fortune-label { font-size: 11px; color: var(--text3); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; display: block; }
+
+  /* BEADS */
+  .beads-section { background: var(--bg); }
+  .bead-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 24px; }
+  .bead-card {
+    background: var(--surface); padding: 20px 12px; text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: border-color .2s; cursor: pointer;
+  }
+  .bead-card:hover { border-color: var(--brown); }
+  .bead-sphere {
+    width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 12px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    box-shadow:
+      inset -4px -4px 8px rgba(0,0,0,0.3),
+      inset 2px 2px 6px rgba(255,255,255,0.4),
+      0 4px 12px rgba(0,0,0,0.2);
+  }
+  .bead-sphere::after {
+    content: '';
+    position: absolute;
+    top: 12%; left: 20%;
+    width: 28%; height: 20%;
+    background: radial-gradient(ellipse, rgba(255,255,255,0.7) 0%, transparent 100%);
+    border-radius: 50%;
+    transform: rotate(-30deg);
+  }
+  .bead-name { font-size: 12px; color: var(--text2); letter-spacing: .04em; }
+  .bead-price { font-family: 'Cormorant Garamond', serif; font-size: 13px; color: var(--brown); margin-top: 4px; }
+
+  /* CRAFT */
+  .craft-section { background: var(--bg2); }
+  .craft-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .craft-right h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px; font-weight: 300; margin-bottom: 20px;
+  }
+  .craft-right p { color: var(--text2); line-height: 1.9; margin-bottom: 16px; font-size: 14px; }
+  .craft-img {
+    height: 480px; background: var(--bg3);
+    border: 1px solid var(--border); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 80px; position: relative; overflow: hidden;
+  }
+
+  /* FOOTER */
+  footer { background: var(--bg3); border-top: 1px solid var(--border); padding: 80px 48px 40px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 20px; margin-bottom: 8px; letter-spacing: .1em; }
+  .footer-tagline { color: var(--text3); font-size: 13px; line-height: 1.7; }
+  .footer-col h4 { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--text3); margin-bottom: 16px; }
+  .footer-col a { display: block; color: var(--text2); text-decoration: none; font-size: 13px; margin-bottom: 10px; }
+  .footer-col a:hover { color: var(--brown); }
+  .footer-bottom { border-top: 1px solid var(--border); padding-top: 24px; display: flex; justify-content: space-between; }
+  .footer-copy { color: var(--text3); font-size: 12px; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { border-right: none; border-bottom: 1px solid var(--border); padding: 60px 24px; }
+    .hero-img-top, .hero-img-btm { display: none; }
+    section { padding: 80px 24px; }
+    .trio-grid { grid-template-columns: 1fr; border: none; }
+    .trio-card { border-right: none; border-bottom: 1px solid var(--border); }
+    .trio-card:last-child { border-bottom: none; }
+    .product-grid { grid-template-columns: repeat(2,1fr); }
+    .fortune-banner { grid-template-columns: 1fr; gap: 40px; }
+    .bead-grid { grid-template-columns: repeat(3,1fr); }
+    .craft-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="design-label">方案 C · Zen</div>
+
+<nav>
+  <div class="logo">MIREN</div>
+  <div class="nav-links">
+    <a href="#">Bracelets</a>
+    <a href="#">Beads</a>
+    <a href="#">Customize</a>
+    <a href="#" class="fortune">命 Fortune</a>
+  </div>
+  <div class="nav-icons">
+    <span>🔍</span><span>♡</span>
+    <span>🛒<sup class="cart-badge">2</sup></span><span>◯</span>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-num">— 01 / Collection</div>
+    <h1 class="hero-title">Stones That Carry<br>Centuries of <em>Wisdom</em></h1>
+    <p class="hero-sub">Each bracelet is strung in the tradition of eastern craftwork — where every bead holds meaning, and every combination tells a story.</p>
+    <div class="hero-cta">
+      <button class="btn-primary">Explore Collection</button>
+      <button class="btn-outline">命 Fortune Reading</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-top">
+      <span style="position:relative;z-index:1;font-size:96px;">📿</span>
+    </div>
+    <div class="hero-img-btm">
+      <div class="hero-stat"><strong>100%</strong>Natural Stones</div>
+      <div style="width:1px;height:40px;background:var(--border);"></div>
+      <div class="hero-stat"><strong>1 Day</strong>Crafted</div>
+      <div style="width:1px;height:40px;background:var(--border);"></div>
+      <div class="hero-stat"><strong>∞</strong>Combinations</div>
+    </div>
+  </div>
+</div>
+
+<section class="trio-section" style="padding-top:0;padding-bottom:0;">
+  <div class="trio-grid">
+    <div class="trio-card">
+      <div class="trio-num">— 01</div>
+      <h3>Ready-Made Bracelets</h3>
+      <p>Curated selection of crystal and wood bracelets, assembled for specific intentions and energies.</p>
+    </div>
+    <div class="trio-card">
+      <div class="trio-num">— 02</div>
+      <h3>Custom Creation</h3>
+      <p>Arrange every bead on our jewellery tray. See your creation take shape before ordering.</p>
+    </div>
+    <div class="trio-card">
+      <div class="trio-num">— 03</div>
+      <h3>命 Fortune Reading</h3>
+      <p>Your birth date holds the key. Let the stars guide you to the stones that align with your path.</p>
+    </div>
+  </div>
+</section>
+
+<section class="products-section">
+  <div class="products-header">
+    <div>
+      <div class="section-num">— 02 / Shop</div>
+      <h2 class="section-title" style="margin-bottom:0;">Selected <em>Pieces</em></h2>
+    </div>
+    <a href="#" class="view-all">View Full Collection →</a>
+  </div>
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-img">🟣<span class="product-badge">SELECTED</span></div>
+      <div class="product-info">
+        <div class="product-name">Amethyst Clarity</div>
+        <div class="product-tags"><span class="tag">INTUITION</span><span class="tag">CALM</span></div>
+        <div class="product-price">$38.00</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🌹<span class="product-badge">NEW</span></div>
+      <div class="product-info">
+        <div class="product-name">Rose Quartz</div>
+        <div class="product-tags"><span class="tag">LOVE</span><span class="tag">HARMONY</span></div>
+        <div class="product-price">$42.00</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🟤</div>
+      <div class="product-info">
+        <div class="product-name">Aged Sandalwood</div>
+        <div class="product-tags"><span class="tag">GROUNDING</span></div>
+        <div class="product-price">$28.00</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🔴</div>
+      <div class="product-info">
+        <div class="product-name">Cinnabar Red</div>
+        <div class="product-tags"><span class="tag">PROTECTION</span><span class="tag">LUCK</span></div>
+        <div class="product-price">$58.00</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fortune-banner">
+  <div class="fortune-left">
+    <div class="section-num">— 03 / Fortune</div>
+    <h2>The Stars Know<br>Your Stone</h2>
+    <p>In eastern tradition, the celestial bodies at your birth determine which stones will carry your energy. Enter your birthday — nothing more needed.</p>
+    <button class="btn-primary">命 Begin My Reading</button>
+  </div>
+  <div class="fortune-right">
+    <span class="fortune-label">Your Zodiac</span>
+    <div class="fortune-kanji-row">
+      <div class="kanji-chip">♈</div><div class="kanji-chip">♉</div>
+      <div class="kanji-chip">♊</div><div class="kanji-chip">♋</div>
+      <div class="kanji-chip">♌</div><div class="kanji-chip">♍</div>
+      <div class="kanji-chip">♎</div><div class="kanji-chip">♏</div>
+      <div class="kanji-chip">♐</div><div class="kanji-chip">♑</div>
+      <div class="kanji-chip">♒</div><div class="kanji-chip">♓</div>
+    </div>
+    <span class="fortune-label">Birthday</span>
+    <input class="fortune-input" type="text" placeholder="e.g. March 14, 1995">
+    <button class="btn-primary" style="width:100%;margin-top:4px;">Reveal My Fortune 命</button>
+  </div>
+</section>
+
+<section class="beads-section">
+  <div class="section-num">— 04 / Beads</div>
+  <h2 class="section-title">Individual <em>Stones</em></h2>
+  <div class="bead-grid">
+    <div class="bead-card"><div class="bead-sphere" style="background:radial-gradient(circle at 35% 30%, #E8C4F0 0%, #9B59B6 45%, #5B2C6F 100%);"></div><div class="bead-name">Amethyst</div><div class="bead-price">$2.50</div></div>
+    <div class="bead-card"><div class="bead-sphere" style="background:radial-gradient(circle at 35% 30%, #FFCDD8 0%, #E8899A 45%, #C0606E 100%);"></div><div class="bead-name">Rose Quartz</div><div class="bead-price">$2.80</div></div>
+    <div class="bead-card"><div class="bead-sphere" style="background:radial-gradient(circle at 35% 30%, #A8E6A0 0%, #4CAF75 45%, #1E6B40 100%);"></div><div class="bead-name">Jade</div><div class="bead-price">$3.20</div></div>
+    <div class="bead-card"><div class="bead-sphere" style="background:radial-gradient(circle at 35% 30%, #FF9080 0%, #DC3020 45%, #8B0000 100%);"></div><div class="bead-name">Cinnabar</div><div class="bead-price">$4.50</div></div>
+    <div class="bead-card"><div class="bead-sphere" style="background:radial-gradient(circle at 35% 30%, #FFED90 0%, #E8A020 45%, #8B5500 100%);"></div><div class="bead-name">Beeswax Amber</div><div class="bead-price">$5.00</div></div>
+    <div class="bead-card"><div class="bead-sphere" style="background:radial-gradient(circle at 35% 30%, #F0D4A8 0%, #C49050 45%, #7A4A20 100%);"></div><div class="bead-name">Sandalwood</div><div class="bead-price">$1.50</div></div>
+  </div>
+</section>
+
+<section class="craft-section">
+  <div class="craft-grid">
+    <div class="craft-img">
+      <span style="position:relative;z-index:1;font-size:72px;">🪨</span>
+    </div>
+    <div class="craft-right">
+      <div class="section-num">— 05 / Craft</div>
+      <h2>The Art of the<br><em>String</em></h2>
+      <p>Every bracelet passes through the hands of a single craftsperson who strings each bead in sequence, checking tension and alignment by feel alone.</p>
+      <p>Your custom order is completed in one working day. It is then inspected, wrapped, and dispatched — reaching you within three to five days.</p>
+      <button class="btn-outline" style="margin-top:12px;">Our Craft Process →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">MIREN</div>
+      <p class="footer-tagline">Eastern-inspired crystal bracelets, handcrafted with intention. Shipped worldwide.</p>
+    </div>
+    <div class="footer-col"><h4>Shop</h4><a href="#">Bracelets</a><a href="#">Beads</a><a href="#">New</a></div>
+    <div class="footer-col"><h4>Discover</h4><a href="#">Customize</a><a href="#">Fortune</a><a href="#">About</a></div>
+    <div class="footer-col"><h4>Support</h4><a href="#">FAQ</a><a href="#">Shipping</a><a href="#">Returns</a></div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 MIREN. All rights reserved.</span>
+    <span class="footer-copy">Privacy · Terms</span>
+  </div>
+</footer>
+
+</body>
+</html>
